@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPI - Menyiapkan Bibit Tanaman Perkebunan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #f7fee7; }
+        .bg-primary { background-color: #2E7D32; }
+        .text-primary { color: #2E7D32; }
+        .border-primary { border-color: #2E7D32; }
+        .bg-accent { background-color: #F59E0B; }
+        .page { display: none; }
+        .page.active { display: block; animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col justify-between">
+
+    <header id="top-bar" class="hidden bg-primary text-white p-4 shadow-md sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <i class="fa-solid fa-seedling text-2xl text-amber-400"></i>
+                <span class="font-bold text-sm md:text-lg">MPI Pembibitan Vokasi</span>
+            </div>
+            <div class="hidden md:flex items-center space-x-2 w-1/3">
+                <span class="text-xs">Progress:</span>
+                <div class="w-full bg-green-900 rounded-full h-3">
+                    <div id="progress-bar" class="bg-amber-400 h-3 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <span id="progress-text" class="text-xs font-bold">0%</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button onclick="toggleMute()" class="hover:text-amber-300"><i id="mute-icon" class="fa-solid fa-volume-high"></i></button>
+                <button onclick="toggleFullscreen()" class="hover:text-amber-300"><i class="fa-solid fa-expand"></i></button>
+                <button onclick="pindahKe('menu-utama')" class="bg-amber-500 hover:bg-amber-600 px-3 py-1 text-xs rounded font-semibold text-stone-900"><i class="fa-solid fa-house"></i> Menu</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-6 flex-grow">
+
+        <section id="splash-screen" class="page active max-w-2xl mx-auto text-center bg-white p-8 rounded-2xl shadow-xl border-t-8 border-green-700 mt-10">
+            <div class="w-32 h-32 bg-stone-100 rounded-full mx-auto flex items-center justify-between p-4 mb-6 shadow-inner border border-stone-200">
+                <i class="fa-solid fa-school text-5xl text-stone-4
